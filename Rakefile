@@ -12,7 +12,7 @@ Hoe.spec "minitest-focus" do
   developer "Ryan Davis", "ryand-ruby@zenspider.com"
   license "MIT"
 
-  dependency "minitest", [">= 4", "< 6"]
+  dependency "minitest", [">= 5", "< 7"]
 end
 
 # vim: syntax=ruby

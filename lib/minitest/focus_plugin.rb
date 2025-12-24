@@ -11,17 +11,19 @@ module Minitest
     return unless Minitest::Test.respond_to? :filtered_names
     return if Minitest::Test.filtered_names.empty?
 
-    if options[:filter] then
+    option_key = Minitest::VERSION.to_i < 6 ? :filter : :include
+
+    if options[option_key] then
       order = %w[ `focus` --name ]
       a, b = @nofocus ? order : order.reverse
       extra = " Use --no-focus to override." unless @nofocus
-      warn "Ignoring #{a} filters in favor of #{b} filters.#{extra}"
+      warn "Ignoring #{a} #{option_key}s in favor of #{b} #{option_key}s.#{extra}"
       warn ""
     end
 
     return if @nofocus
 
     re = "/^(#{Regexp.union(Minitest::Test.filtered_names).source})$/"
-    options[:filter] = re
+    options[option_key] = re
   end
 end

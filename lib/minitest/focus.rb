@@ -1,4 +1,6 @@
-require "minitest/test"
+require "minitest"
+
+Minitest.load(:focus) unless Minitest::VERSION.to_i < 6
 
 class Minitest::Test    # :nodoc:
   class Focus           # :nodoc:
